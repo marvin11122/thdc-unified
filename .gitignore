@@ -1,0 +1,4 @@
+native/build/
+managed/bin/
+managed/obj/
+*.user

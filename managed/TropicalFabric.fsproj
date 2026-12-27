@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>TropicalFabric</AssemblyName><RootNamespace>TropicalFabric</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Native.fs" />
+    <Compile Include="Tests.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../native/build/libthdc_native.so" Condition="$([MSBuild]::IsOSPlatform('Linux')) and Exists('../native/build/libthdc_native.so')" Link="libthdc_native.so" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../native/build/thdc_native.dll" Condition="$([MSBuild]::IsOSPlatform('Windows')) and Exists('../native/build/thdc_native.dll')" Link="thdc_native.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
